@@ -9,4 +9,9 @@
     <image:image><image:loc>https://sunrentcnx.com/xmax.jpg</image:loc></image:image>
     <image:image><image:loc>https://sunrentcnx.com/nmax.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://sunrentcnx.com/sunrent-hotel.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://sunrentcnx.com/hotel-poster.jpg</image:loc></image:image>
+  </url>
 </urlset>
