@@ -383,18 +383,26 @@ header.solid .menu-btn{background:var(--ink)}
 #know .k span:not(.ic){color:#c4c4c4;font-size:15.5px}
 .k .ic svg{transition:transform .3s}.k:hover .ic svg{transform:scale(1.18) rotate(-6deg)}
 
-/* gallery: slanted frames */
-@media (min-width:901px){
-  .gal{gap:0;display:flex}
-  .gal figure{--s:46px;flex:1.15 1 0;height:500px;border-radius:0;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);margin-left:-34px;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1)}
-  .gal figure:first-child{margin-left:0}
-  .gal figure.wide{flex-grow:2.3}
-  .gal:hover figure{flex-grow:1}
-  .gal figure:hover{flex-grow:2.5}
-  .gal img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-  .gal figure:hover img{transform:scale(1.04)}
-}
+/* gallery: endless slider, one photo every 3 seconds */
+.car{position:relative;width:100vw;margin:0 calc(50% - 50vw);--h:min(560px,72vh)}
+.car .trk{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0;overscroll-behavior-x:contain}
+.car .trk::-webkit-scrollbar{display:none}
+.car figure{margin:0;flex:none;height:var(--h);max-width:86vw;scroll-snap-align:center;--s:26px;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);margin-right:-16px;opacity:.42;transform:scale(.9);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.car figure.on{opacity:1;transform:none}
+.car figure img{height:100%;width:auto;max-width:100%;object-fit:cover}
+html:not(.js) .car figure{opacity:1;transform:none}
+.car .cb{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:22px}
+.car .cb button{width:48px;height:44px;border:0;padding:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:background .2s}
+.car .cb button:hover,.car .cb button:focus-visible{background:var(--red)}
+.car .cb svg{width:20px;height:20px}
+.car .tm{width:min(200px,34vw);height:4px;background:#c6c6c1;overflow:hidden}
+.car .tm i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%}
+.car.run .tm i{animation:carT 3s linear}
+@keyframes carT{to{transform:scaleX(1)}}
+@media (max-width:760px){.car{--h:min(460px,64vh)}}
+@media (prefers-reduced-motion:reduce){.car .tm{visibility:hidden}.car figure{transition:none}}
 
+main section{scroll-margin-top:22px}
 /* visit: readable greys and reds, comfortable tap areas */
 .row dt{color:#4f4f4f}
 .row dd a,.copy{color:var(--red-dk);display:inline-block;padding:10px 0;margin-block:-10px}
@@ -421,7 +429,7 @@ a:active,button:active{transform:scale(.97)}
   #know .k .ic{width:48px;height:42px}
   #know .k b{font-size:17px}
 }
-@media (prefers-reduced-motion:reduce){.js .bike:not(.in) img{translate:none;opacity:1}.bike:hover,.bike:hover img,.gal figure:hover img{transform:none}}
+@media (prefers-reduced-motion:reduce){.js .bike:not(.in) img{translate:none;opacity:1}.bike:hover,.bike:hover img,.car figure.on{transform:none}}
 </style></head><body>
 <div id="intro" aria-hidden="true">
   <div class="cur"><div class="lines"><i></i><i></i><i></i><i></i><i></i></div><div class="word"><span>Sun</span> <span>Rent</span></div></div>
@@ -543,13 +551,16 @@ el.addEventListener("click",skip);addEventListener("keydown",skip,{once:true});a
   <section id="gallery">
     <div class="wrap">
       <div class="sh"><div><p class="kick">Our riders</p><h2>Gallery</h2></div><p>Customers picking up their rental scooters around Chiang Mai.</p></div>
-      <div class="gal">
-        <figure class="rv"><img decoding="async" src="g0.jpg" width="311" height="830" alt="Teal scooter in front of the helmet wall" loading="lazy"></figure>
-        <figure class="rv"><img decoding="async" src="g1.jpg" width="465" height="830" alt="Rider on a black scooter at @Home Hostel" loading="lazy"></figure>
-        <figure class="wide rv"><img decoding="async" src="g2.jpg" width="900" height="674" alt="Customer with a white Honda Click on a Chiang Mai street" loading="lazy"></figure>
-        <figure class="rv"><img decoding="async" src="g3.jpg" width="465" height="830" alt="Two riders with a red scooter" loading="lazy"></figure>
-        <figure class="rv"><img decoding="async" src="g4.jpg" width="446" height="830" alt="Two friends on a teal Yamaha Fazzio outside Ping Hostel" loading="lazy"></figure>
+    </div>
+    <div class="car" id="car" role="region" aria-label="Customer photos">
+      <div class="trk" tabindex="0" aria-label="Customer photos, scroll sideways">
+        <figure><img decoding="async" src="g0.jpg" width="311" height="830" alt="Teal scooter in front of the helmet wall" loading="lazy"></figure>
+        <figure><img decoding="async" src="g1.jpg" width="465" height="830" alt="Rider on a black scooter at @Home Hostel" loading="lazy"></figure>
+        <figure><img decoding="async" src="g2.jpg" width="900" height="674" alt="Customer with a white Honda Click on a Chiang Mai street" loading="lazy"></figure>
+        <figure><img decoding="async" src="g3.jpg" width="465" height="830" alt="Two riders with a red scooter" loading="lazy"></figure>
+        <figure><img decoding="async" src="g4.jpg" width="446" height="830" alt="Two friends on a teal Yamaha Fazzio outside Ping Hostel" loading="lazy"></figure>
       </div>
+      <div class="cb" hidden><button type="button" data-d="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="tm" aria-hidden="true"><i></i></span><button type="button" class="pz" aria-label="Pause slideshow"></button><button type="button" data-d="1" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </section>
 
@@ -629,5 +640,27 @@ if(!("IntersectionObserver" in window)){b.forEach(on);return}
 var o=new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);var i=e.target.querySelector("img");i.style.setProperty("--w",(k++*.09)+"s");
 var go=function(){on(e.target)};i.complete?go():(i.addEventListener("load",go),i.addEventListener("error",go))})},{threshold:.2});
 b.forEach(function(x){o.observe(x)})})();
+</script>
+<script>
+/* customer photos: moves on every 3 seconds, loops without an end, swipe and buttons work any time */
+(function(){var car=document.getElementById("car"),t=car.querySelector(".trk"),cb=car.querySelector(".cb"),pz=cb.querySelector(".pz"),bar=cb.querySelector(".tm i");
+var real=[].slice.call(t.children),n=real.length,all,cur=n,timer,settle,still=matchMedia("(prefers-reduced-motion:reduce)").matches,paused=still,seen=false,hold=false;
+if(n<2)return;
+function copy(){var f=document.createDocumentFragment();real.forEach(function(x){var c=x.cloneNode(true);c.setAttribute("aria-hidden","true");c.firstElementChild.alt="";f.appendChild(c)});return f}
+t.insertBefore(copy(),real[0]);t.appendChild(copy());all=[].slice.call(t.children);
+function at(i){var e=all[i];return e.offsetLeft+e.offsetWidth/2-t.clientWidth/2}
+function mark(){all.forEach(function(e,i){e.classList.toggle("on",i%n===cur%n)})}
+function jump(i){t.style.scrollSnapType="none";t.scrollTo({left:at(i),behavior:"instant"});cur=i;mark();requestAnimationFrame(function(){t.style.scrollSnapType=""})}
+function near(){var c=t.scrollLeft,b=0,d=1e9;all.forEach(function(e,i){var x=Math.abs(at(i)-c);if(x<d){d=x;b=i}});return b}
+function go(d){cur+=d;mark();t.scrollTo({left:at(cur),behavior:still?"instant":"smooth"});plan()}
+function plan(){clearTimeout(timer);car.classList.remove("run");if(paused||!seen||hold||document.hidden)return;void bar.offsetWidth;car.classList.add("run");timer=setTimeout(function(){go(1)},3000)}
+t.addEventListener("scroll",function(){clearTimeout(settle);settle=setTimeout(function(){var i=near();if(i!==cur){cur=i;mark();plan()}if(cur<n||cur>=2*n)jump(n+cur%n)},140)},{passive:true});
+function ui(){pz.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+(paused?"M8 5v14l11-7z":"M6 5h4v14H6zM14 5h4v14h-4z")+'"/></svg>';pz.setAttribute("aria-label",paused?"Play slideshow":"Pause slideshow")}
+cb.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b===pz){paused=!paused;ui();plan()}else go(+b.dataset.d)});
+t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(e.key==="ArrowRight"?1:-1)}});
+t.addEventListener("touchstart",function(){hold=true;plan()},{passive:true});["touchend","touchcancel"].forEach(function(x){t.addEventListener(x,function(){hold=false;plan()},{passive:true})});
+document.addEventListener("visibilitychange",plan);addEventListener("resize",function(){jump(n+cur%n)});
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;plan()},{threshold:.35}).observe(t);else seen=true;
+cb.hidden=false;ui();jump(n);plan();addEventListener("load",function(){jump(cur)});})();
 </script>
 </body></html>
